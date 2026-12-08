@@ -1,0 +1,170 @@
+---
+import type { Locale } from '../config/site';
+import { getLocaleConfig } from '../config/site';
+import { getDictionary, localizePath } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const cfg = getLocaleConfig(locale);
+const home = localizePath(locale, '/');
+const items = [
+  { href: localizePath(locale, '/work'), label: t.nav.work },
+  { href: localizePath(locale, '/#tools'), label: t.nav.tools },
+  { href: localizePath(locale, '/about'), label: t.nav.about },
+  { href: localizePath(locale, '/blog'), label: t.nav.blog },
+];
+---
+
+<header class="topnav">
+  <div class="container topnav__inner">
+    <a class="topnav__brand" href={home}>{cfg.siteName}</a>
+
+    <nav class="topnav__desktop" aria-label="Primary">
+      <ul class="topnav__list">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <LangSwitch locale={locale} />
+    </nav>
+
+    <details class="topnav__mobile">
+      <summary class="topnav__menu-btn">{t.nav.menu}</summary>
+      <div class="topnav__drawer">
+        <LangSwitch locale={locale} class="topnav__drawer-lang" />
+        <ul class="topnav__drawer-list">
+          {
+            items.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--pbs-nav-height);
+    background: color-mix(in srgb, var(--pbs-color-bg-surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--pbs-color-border-default);
+  }
+
+  .topnav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--pbs-nav-height);
+    gap: var(--pbs-spacing-4);
+  }
+
+  .topnav__brand {
+    font-weight: var(--pbs-font-weight-bold);
+    color: var(--pbs-color-text-primary);
+    text-decoration: none;
+    font-size: var(--pbs-font-size-lg);
+  }
+
+  .topnav__desktop {
+    display: none;
+    align-items: center;
+    gap: var(--pbs-spacing-6);
+  }
+
+  .topnav__list {
+    display: flex;
+    gap: var(--pbs-spacing-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topnav__list a {
+    color: var(--pbs-color-text-secondary);
+    text-decoration: none;
+    font-weight: var(--pbs-font-weight-medium);
+    font-size: var(--pbs-font-size-sm);
+  }
+
+  .topnav__list a:hover {
+    color: var(--pbs-color-text-primary);
+  }
+
+  .topnav__mobile {
+    position: relative;
+  }
+
+  .topnav__menu-btn {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--pbs-spacing-2) var(--pbs-spacing-3);
+    border: 1px solid var(--pbs-color-border-default);
+    border-radius: var(--pbs-radius-md);
+    background: var(--pbs-color-bg-surface);
+    font-size: var(--pbs-font-size-sm);
+    font-weight: var(--pbs-font-weight-medium);
+  }
+
+  .topnav__menu-btn::-webkit-details-marker {
+    display: none;
+  }
+
+  .topnav__drawer {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 220px;
+    padding: var(--pbs-spacing-4);
+    background: var(--pbs-color-bg-surface);
+    border: 1px solid var(--pbs-color-border-default);
+    border-radius: var(--pbs-radius-lg);
+    box-shadow: var(--pbs-shadow-md);
+  }
+
+  .topnav__drawer-lang {
+    margin-bottom: var(--pbs-spacing-3);
+    padding-bottom: var(--pbs-spacing-3);
+    border-bottom: 1px solid var(--pbs-color-border-default);
+  }
+
+  .topnav__drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--pbs-spacing-2);
+  }
+
+  .topnav__drawer-list a {
+    display: block;
+    padding: var(--pbs-spacing-2) 0;
+    color: var(--pbs-color-text-primary);
+    text-decoration: none;
+    font-weight: var(--pbs-font-weight-medium);
+  }
+
+  @media (min-width: 768px) {
+    .topnav__desktop {
+      display: flex;
+    }
+
+    .topnav__mobile {
+      display: none;
+    }
+  }
+</style>

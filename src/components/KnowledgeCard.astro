@@ -1,0 +1,56 @@
+---
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  url: string;
+}
+const { title, description, url } = Astro.props;
+const isExternal = /^https?:\/\//i.test(url);
+---
+
+<article class="knowledge-card">
+  <h3 class="knowledge-card__title">
+    {
+      isExternal ? (
+        <ExternalLink href={url}>{title}</ExternalLink>
+      ) : (
+        <a href={url}>{title}</a>
+      )
+    }
+  </h3>
+  {description && <p class="knowledge-card__desc">{description}</p>}
+</article>
+
+<style>
+  .knowledge-card {
+    background: var(--pbs-color-bg-surface);
+    border: 1px solid var(--pbs-color-border-default);
+    border-radius: var(--pbs-radius-lg);
+    padding: var(--pbs-spacing-5);
+    box-shadow: var(--pbs-shadow-sm);
+    display: grid;
+    gap: var(--pbs-spacing-2);
+  }
+
+  .knowledge-card__title {
+    margin: 0;
+    font-size: var(--pbs-font-size-lg);
+  }
+
+  .knowledge-card__title a {
+    color: var(--pbs-color-text-primary);
+    text-decoration: none;
+  }
+
+  .knowledge-card__title a:hover {
+    color: var(--pbs-color-text-accent);
+  }
+
+  .knowledge-card__desc {
+    margin: 0;
+    color: var(--pbs-color-text-secondary);
+    font-size: var(--pbs-font-size-sm);
+  }
+</style>

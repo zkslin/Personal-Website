@@ -1,0 +1,113 @@
+---
+import type { Locale } from '../config/site';
+import { getLocaleConfig } from '../config/site';
+import Button from './Button.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const cfg = getLocaleConfig(locale);
+const { hero, slogan } = cfg;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <p class="hero__eyebrow">{slogan}</p>
+    <h1 id="hero-title" class="hero__title">{hero.title}</h1>
+    <p class="hero__subtitle">{hero.subtitle}</p>
+    <div class="hero__actions">
+      <Button href={hero.primaryCta.href} variant="primary">
+        {hero.primaryCta.label}
+      </Button>
+      <Button href={hero.secondaryCta.href} variant="secondary">
+        {hero.secondaryCta.label}
+      </Button>
+    </div>
+    <div class="hero__visual cover-placeholder" aria-hidden="true">
+      【内容槽位：主视觉 / 头像】
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--pbs-color-bg-inverse);
+    color: var(--pbs-color-text-inverse);
+    min-height: var(--pbs-component-hero-min-height, 520px);
+    display: flex;
+    align-items: center;
+    padding-block: var(--pbs-spacing-16);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--pbs-spacing-6);
+  }
+
+  @media (min-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      column-gap: var(--pbs-spacing-12);
+    }
+
+    .hero__visual {
+      grid-column: 2;
+      grid-row: 1 / span 5;
+    }
+  }
+
+  .hero__eyebrow {
+    margin: 0;
+    color: var(--pbs-color-primitive-teal-400, #2dd4bf);
+    font-size: var(--pbs-font-size-sm);
+    font-weight: var(--pbs-font-weight-medium);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__title {
+    margin: 0;
+    font-size: clamp(
+      var(--pbs-font-size-4xl),
+      5vw,
+      var(--pbs-font-size-display)
+    );
+    font-weight: var(--pbs-font-weight-bold);
+    line-height: var(--pbs-line-height-tight);
+    letter-spacing: -0.02em;
+    color: var(--pbs-color-text-inverse);
+  }
+
+  .hero__subtitle {
+    margin: 0;
+    max-width: 36rem;
+    font-size: var(--pbs-font-size-lg);
+    color: color-mix(in srgb, var(--pbs-color-text-inverse) 78%, transparent);
+    line-height: var(--pbs-line-height-relaxed);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pbs-spacing-3);
+  }
+
+  .hero__visual {
+    min-height: 200px;
+    background: color-mix(in srgb, var(--pbs-color-bg-inverse) 70%, #1e293b);
+    border-color: color-mix(in srgb, white 12%, transparent);
+    color: color-mix(in srgb, var(--pbs-color-text-inverse) 55%, transparent);
+  }
+
+  .hero :global(.btn--secondary) {
+    background: transparent;
+    color: var(--pbs-color-text-inverse);
+    border-color: color-mix(in srgb, white 24%, transparent);
+  }
+
+  .hero :global(.btn--secondary:hover) {
+    border-color: var(--pbs-color-primitive-teal-400, #2dd4bf);
+    color: var(--pbs-color-primitive-teal-200, #99f6e4);
+  }
+</style>

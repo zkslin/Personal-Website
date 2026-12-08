@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../config/site';
+import { getDictionary, switchLocalePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className = '' } = Astro.props;
+const t = getDictionary(locale);
+const path = Astro.url.pathname;
+const zhHref = switchLocalePath(path, 'zh');
+const enHref = switchLocalePath(path, 'en');
+---
+
+<nav class={`lang-switch ${className}`.trim()} aria-label={t.lang.switchLabel}>
+  <a
+    href={zhHref}
+    class:list={['lang-switch__link', { 'is-active': locale === 'zh' }]}
+    hreflang="zh-CN"
+    aria-current={locale === 'zh' ? 'true' : undefined}
+  >
+    {t.lang.zh}
+  </a>
+  <span class="lang-switch__sep" aria-hidden="true">|</span>
+  <a
+    href={enHref}
+    class:list={['lang-switch__link', { 'is-active': locale === 'en' }]}
+    hreflang="en"
+    aria-current={locale === 'en' ? 'true' : undefined}
+  >
+    {t.lang.en}
+  </a>
+</nav>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pbs-spacing-2);
+    font-size: var(--pbs-font-size-sm);
+    font-weight: var(--pbs-font-weight-medium);
+  }
+
+  .lang-switch__link {
+    color: var(--pbs-color-text-secondary);
+    text-decoration: none;
+  }
+
+  .lang-switch__link:hover,
+  .lang-switch__link.is-active {
+    color: var(--pbs-color-text-primary);
+  }
+
+  .lang-switch__link.is-active {
+    font-weight: var(--pbs-font-weight-semibold);
+  }
+
+  .lang-switch__sep {
+    color: var(--pbs-color-text-tertiary);
+  }
+</style>

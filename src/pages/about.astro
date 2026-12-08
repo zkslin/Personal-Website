@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLocaleConfig } from '../config/site';
+import { getDictionary } from '../i18n';
+
+const locale = 'zh' as const;
+const t = getDictionary(locale);
+const cfg = getLocaleConfig(locale);
+const about = cfg.about;
+---
+
+<BaseLayout locale={locale} title={about.title}>
+  <section class="section">
+    <div class="container about">
+      <h1 class="section__title">{about.title}</h1>
+      <p class="section__lead">{about.intro}</p>
+
+      <h2>{about.traitsTitle}</h2>
+      <ul>
+        {about.traits.map((trait) => <li>{trait}</li>)}
+      </ul>
+
+      <h2>{about.timelineTitle}</h2>
+      <ol class="timeline">
+        {
+          about.timeline.map((item) => (
+            <li>
+              <strong>{item.year}</strong> — {item.text}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    max-width: 42rem;
+  }
+
+  .about h2 {
+    margin-top: var(--pbs-spacing-10);
+    margin-bottom: var(--pbs-spacing-3);
+    font-size: var(--pbs-font-size-2xl);
+  }
+
+  .timeline {
+    padding-left: 1.25rem;
+    color: var(--pbs-color-text-secondary);
+  }
+</style>

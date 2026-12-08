@@ -1,0 +1,133 @@
+---
+import type { Locale } from '../config/site';
+import { getLocaleConfig, siteConfig } from '../config/site';
+import { getDictionary, localizePath } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const cfg = getLocaleConfig(locale);
+const showSocial = siteConfig.modules.community && cfg.social.length > 0;
+---
+
+<footer class="footer" id="contact">
+  <div class="container footer__grid">
+    <div>
+      <h2 class="footer__heading">{t.footer.contact}</h2>
+      <p class="footer__blurb">{cfg.contact.blurb}</p>
+      <p>
+        <a class="footer__email" href={`mailto:${cfg.contact.email}`}>
+          {t.footer.emailCta}: {cfg.contact.email}
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer__heading">{t.footer.index}</h2>
+      <ul class="footer__links">
+        <li><a href={localizePath(locale, '/work')}>{t.nav.work}</a></li>
+        <li><a href={localizePath(locale, '/blog')}>{t.nav.blog}</a></li>
+        <li><a href={localizePath(locale, '/about')}>{t.nav.about}</a></li>
+        <li><a href={localizePath(locale, '/#tools')}>{t.nav.tools}</a></li>
+      </ul>
+    </div>
+
+    {
+      showSocial && (
+        <div>
+          <h2 class="footer__heading">{t.footer.social}</h2>
+          <ul class="footer__links">
+            {cfg.social.map((s) => (
+              <li>
+                <ExternalLink href={s.url}>{s.label}</ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="footer__lang">
+      <LangSwitch locale={locale} />
+      <p class="footer__slogan">{t.footer.rights}</p>
+      <p class="footer__brand">{cfg.siteName}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--pbs-color-bg-inverse);
+    color: var(--pbs-color-text-inverse);
+    padding-block: var(--pbs-spacing-16);
+    margin-top: var(--pbs-spacing-12);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: var(--pbs-spacing-8);
+  }
+
+  @media (min-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+  }
+
+  .footer__heading {
+    margin: 0 0 var(--pbs-spacing-3);
+    font-size: var(--pbs-font-size-sm);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--pbs-color-text-inverse) 65%, transparent);
+  }
+
+  .footer__blurb,
+  .footer__slogan,
+  .footer__brand {
+    margin: 0 0 var(--pbs-spacing-3);
+    color: color-mix(in srgb, var(--pbs-color-text-inverse) 78%, transparent);
+    font-size: var(--pbs-font-size-sm);
+  }
+
+  .footer__email {
+    color: var(--pbs-color-primitive-teal-300, #99f6e4);
+    text-decoration: none;
+    font-weight: var(--pbs-font-weight-medium);
+  }
+
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--pbs-spacing-2);
+  }
+
+  .footer__links a {
+    color: var(--pbs-color-text-inverse);
+    text-decoration: none;
+    font-size: var(--pbs-font-size-sm);
+  }
+
+  .footer__links a:hover {
+    color: var(--pbs-color-primitive-teal-300, #99f6e4);
+  }
+
+  .footer__lang :global(.lang-switch__link) {
+    color: color-mix(in srgb, var(--pbs-color-text-inverse) 75%, transparent);
+  }
+
+  .footer__lang :global(.lang-switch__link.is-active),
+  .footer__lang :global(.lang-switch__link:hover) {
+    color: var(--pbs-color-text-inverse);
+  }
+
+  .footer__lang :global(.lang-switch__sep) {
+    color: color-mix(in srgb, var(--pbs-color-text-inverse) 40%, transparent);
+  }
+</style>

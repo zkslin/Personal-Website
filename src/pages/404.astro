@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { getDictionary, localizePath } from '../i18n';
+
+/** Cloudflare Pages serves a single 404.html; default to zh with EN link. */
+const locale = 'zh' as const;
+const t = getDictionary(locale);
+const tEn = getDictionary('en');
+---
+
+<BaseLayout locale={locale} title={t['404'].title}>
+  <section class="section">
+    <div class="container not-found">
+      <h1 class="section__title">{t['404'].title}</h1>
+      <p class="section__lead">{t['404'].body}</p>
+      <p>
+        <Button href={localizePath('zh', '/')} variant="primary">{t['404'].cta}</Button>
+      </p>
+      <p class="not-found__en">
+        <strong>EN:</strong> {tEn['404'].body}
+        <a href="/en">{tEn['404'].cta}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 36rem;
+    text-align: left;
+  }
+
+  .not-found__en {
+    margin-top: var(--pbs-spacing-8);
+    color: var(--pbs-color-text-secondary);
+    font-size: var(--pbs-font-size-sm);
+  }
+</style>

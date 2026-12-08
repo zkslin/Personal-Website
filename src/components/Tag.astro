@@ -1,0 +1,23 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class={`tag ${className}`.trim()}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--pbs-component-tag-padding-y, 4px)
+      var(--pbs-component-tag-padding-x, 12px);
+    border-radius: var(--pbs-radius-full);
+    background: var(--pbs-color-bg-muted);
+    color: var(--pbs-color-text-secondary);
+    font-size: var(--pbs-font-size-sm);
+    font-weight: var(--pbs-font-weight-medium);
+    line-height: 1.4;
+  }
+</style>

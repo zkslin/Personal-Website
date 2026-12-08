@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "work": "作品",
+    "tools": "工具",
+    "about": "关于",
+    "blog": "文章",
+    "menu": "菜单",
+    "home": "首页"
+  },
+  "lang": {
+    "zh": "中文",
+    "en": "EN",
+    "switchLabel": "语言"
+  },
+  "home": {
+    "casesTitle": "【内容槽位：案例小节标题】",
+    "casesLead": "【内容槽位：案例区导语】",
+    "casesCta": "查看全部作品",
+    "toolsTitle": "【内容槽位：工具小节标题】",
+    "toolsLead": "【内容槽位：工具区导语】",
+    "knowledgeTitle": "【内容槽位：知识小节标题】",
+    "knowledgeLead": "【内容槽位：知识区导语】"
+  },
+  "work": {
+    "title": "作品",
+    "lead": "【内容槽位：作品列表导语】",
+    "empty": "暂无公开案例。",
+    "back": "返回作品列表",
+    "problem": "现状 / 问题",
+    "process": "过程",
+    "solution": "方案",
+    "outcome": "结果",
+    "links": "相关链接",
+    "year": "年份",
+    "role": "角色"
+  },
+  "blog": {
+    "title": "文章",
+    "lead": "【内容槽位：文章列表导语】",
+    "empty": "暂无文章。",
+    "external": "外链文章",
+    "read": "阅读"
+  },
+  "about": {
+    "navLabel": "关于"
+  },
+  "footer": {
+    "contact": "联系",
+    "emailCta": "发邮件",
+    "index": "索引",
+    "social": "社交",
+    "rights": "【内容槽位：页脚 slogan】"
+  },
+  "404": {
+    "title": "页面未找到",
+    "body": "你访问的地址不存在或已移动。",
+    "cta": "返回首页"
+  },
+  "common": {
+    "external": "外链",
+    "draftNotice": "占位草稿内容，上线前请替换或隐藏。",
+    "missingTranslation": "暂无译文"
+  },
+  "status": {
+    "live": "已上线",
+    "beta": "测试中",
+    "archived": "已归档",
+    "coming-soon": "即将推出"
+  }
+}

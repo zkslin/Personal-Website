@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Tag from '../../../components/Tag.astro';
+import ExternalLink from '../../../components/ExternalLink.astro';
+import { getDictionary, localizePath } from '../../../i18n';
+import { getPublishedCases, entrySlug } from '../../../utils/content';
+
+export async function getStaticPaths() {
+  const cases = await getPublishedCases('en');
+  return cases.map((c) => ({
+    params: { slug: entrySlug(c) },
+    props: { entry: c },
+  }));
+}
+
+const locale = 'en' as const;
+const t = getDictionary(locale);
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await entry.render();
+---
+
+<BaseLayout locale={locale} title={d.title} description={d.summary}>
+  <article class="section">
+    <div class="container case-detail">
+      <p>
+        <a href={localizePath(locale, '/work')}>{t.work.back}</a>
+      </p>
+      <header class="case-detail__header">
+        <div class="case-detail__meta">
+          <span>{t.work.year}: {d.year}</span>
+          {d.role && <span>{t.work.role}: {d.role}</span>}
+          {d.tags.map((tag) => <Tag>{tag}</Tag>)}
+        </div>
+        <h1 class="section__title">{d.title}</h1>
+        <p class="section__lead">{d.summary}</p>
+        {
+          d.cover ? (
+            <img src={d.cover} alt="" class="case-detail__cover" width="1120" height="700" />
+          ) : (
+            <div class="cover-placeholder" aria-hidden="true">Cover</div>
+          )
+        }
+      </header>
+
+      <section>
+        <h2>{t.work.problem}</h2>
+        <div class="prose"><p>{d.problem}</p></div>
+      </section>
+      {
+        d.process && (
+          <section>
+            <h2>{t.work.process}</h2>
+            <div class="prose"><p>{d.process}</p></div>
+          </section>
+        )
+      }
+      <section>
+        <h2>{t.work.solution}</h2>
+        <div class="prose"><p>{d.solution}</p></div>
+      </section>
+      <section>
+        <h2>{t.work.outcome}</h2>
+        <div class="prose"><p>{d.outcome}</p></div>
+      </section>
+      {
+        d.links.length > 0 && (
+          <section>
+            <h2>{t.work.links}</h2>
+            <ul>
+              {d.links.map((l) => (
+                <li>
+                  <ExternalLink href={l.url}>{l.label}</ExternalLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-detail {
+    display: grid;
+    gap: var(--pbs-spacing-8);
+    max-width: 48rem;
+  }
+
+  .case-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pbs-spacing-3);
+    align-items: center;
+    color: var(--pbs-color-text-tertiary);
+    font-size: var(--pbs-font-size-sm);
+    margin-bottom: var(--pbs-spacing-3);
+  }
+
+  .case-detail__cover {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--pbs-radius-lg);
+    border: 1px solid var(--pbs-color-border-default);
+  }
+
+  .case-detail h2 {
+    margin: 0 0 var(--pbs-spacing-3);
+    font-size: var(--pbs-font-size-2xl);
+  }
+</style>

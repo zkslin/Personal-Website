@@ -1,0 +1,107 @@
+---
+import Tag from './Tag.astro';
+import { localizePath } from '../i18n';
+import type { Locale } from '../config/site';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  summary: string;
+  year: string | number;
+  slug: string;
+  tags?: string[];
+  cover?: string;
+}
+const { locale, title, summary, year, slug, tags = [], cover } = Astro.props;
+const href = localizePath(locale, `/work/${slug}`);
+---
+
+<a class="case-card" href={href}>
+  {
+    cover ? (
+      <img class="case-card__cover" src={cover} alt="" width="640" height="400" />
+    ) : (
+      <div class="cover-placeholder case-card__cover" aria-hidden="true">
+        Cover
+      </div>
+    )
+  }
+  <div class="case-card__body">
+    <div class="case-card__meta">
+      <span class="case-card__year">{year}</span>
+      {tags.slice(0, 2).map((tag) => <Tag>{tag}</Tag>)}
+    </div>
+    <h3 class="case-card__title">{title}</h3>
+    <p class="case-card__summary">{summary}</p>
+  </div>
+</a>
+
+<style>
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--pbs-color-bg-surface);
+    border: 1px solid var(--pbs-color-border-default);
+    border-radius: var(--pbs-radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--pbs-shadow-sm);
+    transition: transform var(--pbs-motion-duration-normal, 200ms) ease-out,
+      box-shadow var(--pbs-motion-duration-normal, 200ms) ease-out,
+      border-color var(--pbs-motion-duration-normal, 200ms) ease-out;
+  }
+
+  .case-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pbs-shadow-md);
+    border-color: var(--pbs-color-border-accent);
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-card:hover {
+      transform: none;
+    }
+  }
+
+  .case-card__cover {
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--pbs-color-border-default);
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+  }
+
+  .case-card__body {
+    padding: var(--pbs-spacing-5);
+    display: grid;
+    gap: var(--pbs-spacing-2);
+  }
+
+  .case-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pbs-spacing-2);
+  }
+
+  .case-card__year {
+    font-size: var(--pbs-font-size-sm);
+    color: var(--pbs-color-text-tertiary);
+    font-weight: var(--pbs-font-weight-medium);
+  }
+
+  .case-card__title {
+    margin: 0;
+    font-size: var(--pbs-font-size-xl);
+    line-height: var(--pbs-line-height-snug);
+  }
+
+  .case-card__summary {
+    margin: 0;
+    color: var(--pbs-color-text-secondary);
+    font-size: var(--pbs-font-size-sm);
+  }
+</style>

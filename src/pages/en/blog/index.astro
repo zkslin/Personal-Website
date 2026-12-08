@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Tag from '../../../components/Tag.astro';
+import ExternalLink from '../../../components/ExternalLink.astro';
+import { getDictionary } from '../../../i18n';
+import { getPublishedArticles } from '../../../utils/content';
+
+const locale = 'en' as const;
+const t = getDictionary(locale);
+const articles = await getPublishedArticles(locale);
+---
+
+<BaseLayout locale={locale} title={t.blog.title} description={t.blog.lead}>
+  <section class="section">
+    <div class="container">
+      <h1 class="section__title">{t.blog.title}</h1>
+      <p class="section__lead">{t.blog.lead}</p>
+      {
+        articles.length === 0 ? (
+          <p>{t.blog.empty}</p>
+        ) : (
+          <ul class="article-list">
+            {articles.map((a) => (
+              <li class="article-list__item">
+                <div class="article-list__meta">
+                  <time datetime={a.data.date.toISOString()}>
+                    {a.data.date.toISOString().slice(0, 10)}
+                  </time>
+                  {a.data.source === 'external' && <Tag>{t.blog.external}</Tag>}
+                  {a.data.tags.slice(0, 3).map((tag) => (
+                    <Tag>{tag}</Tag>
+                  ))}
+                </div>
+                <h2 class="article-list__title">
+                  {a.data.source === 'external' && a.data.externalUrl ? (
+                    <ExternalLink href={a.data.externalUrl}>{a.data.title}</ExternalLink>
+                  ) : (
+                    <span>{a.data.title}</span>
+                  )}
+                </h2>
+                {a.data.summary && <p class="article-list__summary">{a.data.summary}</p>}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--pbs-spacing-6);
+  }
+
+  .article-list__item {
+    background: var(--pbs-color-bg-surface);
+    border: 1px solid var(--pbs-color-border-default);
+    border-radius: var(--pbs-radius-lg);
+    padding: var(--pbs-spacing-5);
+    box-shadow: var(--pbs-shadow-sm);
+  }
+
+  .article-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pbs-spacing-2);
+    align-items: center;
+    margin-bottom: var(--pbs-spacing-2);
+    color: var(--pbs-color-text-tertiary);
+    font-size: var(--pbs-font-size-sm);
+  }
+
+  .article-list__title {
+    margin: 0 0 var(--pbs-spacing-2);
+    font-size: var(--pbs-font-size-xl);
+  }
+
+  .article-list__title a,
+  .article-list__title span {
+    color: var(--pbs-color-text-primary);
+    text-decoration: none;
+  }
+
+  .article-list__summary {
+    margin: 0;
+    color: var(--pbs-color-text-secondary);
+    font-size: var(--pbs-font-size-sm);
+  }
+</style>

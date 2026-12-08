@@ -1,0 +1,88 @@
+---
+import Tag from './Tag.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  name: string;
+  oneLiner: string;
+  status: 'live' | 'beta' | 'archived' | 'coming-soon';
+  url: string;
+  stackTags?: string[];
+  statusLabel: string;
+}
+const { name, oneLiner, status, url, stackTags = [], statusLabel } = Astro.props;
+---
+
+<article class="tool-card">
+  <div class="tool-card__head">
+    <h3 class="tool-card__title">
+      <ExternalLink href={url} ariaLabel={`${name} (${statusLabel})`}>
+        {name}
+      </ExternalLink>
+    </h3>
+    <Tag>{statusLabel}</Tag>
+  </div>
+  <p class="tool-card__desc">{oneLiner}</p>
+  {
+    stackTags.length > 0 && (
+      <div class="tool-card__tags">
+        {stackTags.map((t) => (
+          <Tag>{t}</Tag>
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .tool-card {
+    background: var(--pbs-color-bg-surface);
+    border: 1px solid var(--pbs-color-border-default);
+    border-radius: var(--pbs-radius-lg);
+    padding: var(--pbs-spacing-5);
+    box-shadow: var(--pbs-shadow-sm);
+    display: grid;
+    gap: var(--pbs-spacing-3);
+    transition: border-color var(--pbs-motion-duration-normal, 200ms) ease-out,
+      box-shadow var(--pbs-motion-duration-normal, 200ms) ease-out;
+  }
+
+  .tool-card:hover {
+    border-color: var(--pbs-color-border-accent);
+    box-shadow: var(--pbs-shadow-md);
+  }
+
+  .tool-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--pbs-spacing-3);
+  }
+
+  .tool-card__title {
+    margin: 0;
+    font-size: var(--pbs-font-size-lg);
+    line-height: var(--pbs-line-height-snug);
+  }
+
+  .tool-card__title :global(a) {
+    color: var(--pbs-color-text-primary);
+    text-decoration: none;
+  }
+
+  .tool-card__title :global(a:hover) {
+    color: var(--pbs-color-text-accent);
+  }
+
+  .tool-card__desc {
+    margin: 0;
+    color: var(--pbs-color-text-secondary);
+    font-size: var(--pbs-font-size-sm);
+  }
+
+  .tool-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pbs-spacing-2);
+  }
+</style>

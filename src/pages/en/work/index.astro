@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import { getDictionary } from '../../../i18n';
+import { getPublishedCases, entrySlug } from '../../../utils/content';
+
+const locale = 'en' as const;
+const t = getDictionary(locale);
+const cases = await getPublishedCases(locale);
+---
+
+<BaseLayout locale={locale} title={t.work.title} description={t.work.lead}>
+  <section class="section">
+    <div class="container">
+      <h1 class="section__title">{t.work.title}</h1>
+      <p class="section__lead">{t.work.lead}</p>
+      {
+        cases.length === 0 ? (
+          <p>{t.work.empty}</p>
+        ) : (
+          <div class="card-grid card-grid--3">
+            {cases.map((c) => (
+              <CaseCard
+                locale={locale}
+                title={c.data.title}
+                summary={c.data.summary}
+                year={c.data.year}
+                slug={entrySlug(c)}
+                tags={c.data.tags}
+                cover={c.data.cover}
+              />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

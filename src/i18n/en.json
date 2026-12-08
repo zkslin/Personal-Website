@@ -1,0 +1,70 @@
+{
+  "nav": {
+    "work": "Work",
+    "tools": "Tools",
+    "about": "About",
+    "blog": "Blog",
+    "menu": "Menu",
+    "home": "Home"
+  },
+  "lang": {
+    "zh": "中文",
+    "en": "EN",
+    "switchLabel": "Language"
+  },
+  "home": {
+    "casesTitle": "【内容槽位：cases section title】",
+    "casesLead": "【内容槽位：cases section lead】",
+    "casesCta": "View all work",
+    "toolsTitle": "【内容槽位：tools section title】",
+    "toolsLead": "【内容槽位：tools section lead】",
+    "knowledgeTitle": "【内容槽位：knowledge section title】",
+    "knowledgeLead": "【内容槽位：knowledge section lead】"
+  },
+  "work": {
+    "title": "Work",
+    "lead": "【内容槽位：work list lead】",
+    "empty": "No public case studies yet.",
+    "back": "Back to work",
+    "problem": "Problem",
+    "process": "Process",
+    "solution": "Solution",
+    "outcome": "Outcome",
+    "links": "Links",
+    "year": "Year",
+    "role": "Role"
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "【内容槽位：blog list lead】",
+    "empty": "No articles yet.",
+    "external": "External",
+    "read": "Read"
+  },
+  "about": {
+    "navLabel": "About"
+  },
+  "footer": {
+    "contact": "Contact",
+    "emailCta": "Email me",
+    "index": "Index",
+    "social": "Social",
+    "rights": "【内容槽位：footer slogan】"
+  },
+  "404": {
+    "title": "Page not found",
+    "body": "The page you requested does not exist or has moved.",
+    "cta": "Back to home"
+  },
+  "common": {
+    "external": "External",
+    "draftNotice": "Placeholder draft — replace or hide before launch.",
+    "missingTranslation": "No translation yet"
+  },
+  "status": {
+    "live": "Live",
+    "beta": "Beta",
+    "archived": "Archived",
+    "coming-soon": "Coming soon"
+  }
+}

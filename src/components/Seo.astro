@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../config/site';
+import { getLocaleConfig } from '../config/site';
+import { switchLocalePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+const { locale, title, description, ogImage, noindex = false } = Astro.props;
+const cfg = getLocaleConfig(locale);
+const pageTitle = title
+  ? `${title} · ${cfg.siteName}`
+  : `${cfg.seo.title} · ${cfg.slogan}`;
+const desc = description ?? cfg.seo.description;
+const image = ogImage ?? cfg.seo.ogImage;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const zhUrl = new URL(switchLocalePath(Astro.url.pathname, 'zh'), Astro.site).toString();
+const enUrl = new URL(switchLocalePath(Astro.url.pathname, 'en'), Astro.site).toString();
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={desc} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="x-default" href={zhUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(image, Astro.site).toString()} />
+<meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={desc} />
